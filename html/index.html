@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garderobe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="hidden">
+        <!-- Venstre: Interaktiv 3D-rotationszone over din ægte karakter -->
+        <div class="stage-area" id="drag-rotate-zone">
+            <div class="rotate-pill">
+                <button id="btn-rot-left" title="Drej venstre">↺</button>
+                <span>Træk for at dreje karakteren</span>
+                <button id="btn-rot-right" title="Drej højre">↻</button>
+            </div>
+        </div>
+
+        <!-- Højre: Garderobe Panel -->
+        <aside class="wardrobe-drawer">
+            <header class="drawer-header">
+                <div>
+                    <span class="store-tag" id="store-label">BINCO CLOTHING</span>
+                    <h1>Garderobe</h1>
+                </div>
+                <button id="btn-close" class="btn-close" title="Luk">✕</button>
+            </header>
+
+            <!-- Gem nuværende sæt -->
+            <section class="save-section">
+                <div class="section-top">
+                    <span class="section-title">Gem nuværende tøj</span>
+                    <span class="active-ids" id="current-ids-label">Top #0 · Bukser #0</span>
+                </div>
+                <div class="save-row">
+                    <input type="text" id="outfit-name-input" placeholder="Giv outfittet et navn..." maxlength="30" autocomplete="off">
+                    <button id="btn-save-outfit" class="btn-primary">Gem</button>
+                </div>
+            </section>
+
+            <!-- Søg & Antal -->
+            <section class="filter-section">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="11" cy="11" r="7.5"></circle>
+                        <path d="M20 20l-3.5-3.5"></path>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Søg i gemte outfits..." autocomplete="off">
+                </div>
+                <span class="count-badge" id="outfit-count">0 gemte</span>
+            </section>
+
+            <!-- Liste over gemte outfits -->
+            <div class="outfit-list" id="outfits-list"></div>
+
+            <footer class="drawer-footer">
+                Klik på et outfit for at prøve det i 3D · <b>ESC</b> for at lukke
+            </footer>
+        </aside>
+
+        <!-- Omdøb dialog -->
+        <div id="rename-overlay" class="overlay hidden">
+            <div class="dialog-box">
+                <h3>Omdøb outfit</h3>
+                <input type="text" id="rename-input" maxlength="30" autocomplete="off">
+                <div class="dialog-actions">
+                    <button id="btn-rename-cancel" class="btn-ghost">Annuller</button>
+                    <button id="btn-rename-confirm" class="btn-primary">Gem navn</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
